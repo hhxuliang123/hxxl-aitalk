@@ -5,6 +5,7 @@
 
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
+import { Modal } from '@arco-design/web-react';
 import Header from '@/components/Header';
 import ResizeWrapper from '@/components/ResizeWrapper';
 import Menu from './Menu';
@@ -14,6 +15,7 @@ import MainArea from './MainArea';
 import { ABORT_VISIBILITY_CHANGE, useLeave } from '@/lib/useCommon';
 import { RTCConfig, SceneConfig, updateRTCConfig, updateScene, updateSceneConfig } from '@/store/slices/room';
 import styles from './index.module.less';
+import globalHxxlConfig from '@/lib/HxxlConfig';
 
 export default function () {
 
@@ -26,7 +28,18 @@ export default function () {
         rtc: RTCConfig;
         scene: SceneConfig;
       }[];
-    } = await Apis.Basic.getScenes();
+    } = await Apis.Basic.getScenes(globalHxxlConfig);
+    if (!scenes || scenes.length === 0) {
+      Modal.error({
+        title: '错误',
+        content: '无法获取有效场景配置，请联系管理员！',
+        closable: true,
+        maskClosable: false,
+        // 移动端适配：全屏遮罩、垂直居中、禁止滚动
+        style: { maxWidth: '90vw', top: '40%' },
+        wrapClassName: 'mobile-modal-mask',
+      });
+    }
     dispatch(updateScene(scenes[0].scene.id));
     dispatch(updateSceneConfig(
       scenes.reduce<Record<string, SceneConfig>>((prev, cur) => {
@@ -43,21 +56,39 @@ export default function () {
   }
 
   useEffect(() => {
-    getScenes();
-    const isOriginalDemo = window.location.host.startsWith('localhost');
-    const handler = () => {
-      if (
-        document.visibilityState === 'hidden' &&
-        !sessionStorage.getItem(ABORT_VISIBILITY_CHANGE)
-      ) {
+  getScenes();
+  const isOriginalDemo = window.location.host.startsWith('localhost');
+  
+  let countdownTimer: NodeJS.Timeout | null = null;
+  
+  const handler = () => {
+    if (
+      document.visibilityState === 'hidden' &&
+      !sessionStorage.getItem(ABORT_VISIBILITY_CHANGE)
+    ) {
+      // 启动60秒倒计时
+      countdownTimer = setTimeout(() => {
         leaveRoom();
+      }, 60000); // 60秒 = 60000毫秒
+    } else if (document.visibilityState === 'visible') {
+      // 页面恢复可见时，清除倒计时
+      if (countdownTimer) {
+        clearTimeout(countdownTimer);
+        countdownTimer = null;
       }
-    };
-    !isOriginalDemo && document.addEventListener('visibilitychange', handler);
-    return () => {
-      !isOriginalDemo && document.removeEventListener('visibilitychange', handler);
-    };
-  }, []);
+    }
+  };
+  
+  !isOriginalDemo && document.addEventListener('visibilitychange', handler);
+  
+  return () => {
+    // 清理倒计时
+    if (countdownTimer) {
+      clearTimeout(countdownTimer);
+    }
+    !isOriginalDemo && document.removeEventListener('visibilitychange', handler);
+  };
+}, []);
 
   return (
     <ResizeWrapper className={styles.container}>

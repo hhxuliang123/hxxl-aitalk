@@ -3,11 +3,13 @@
  * SPDX-license-identifier: BSD-3-Clause
  */
 
-import { memo, useState } from 'react';
+import { memo, useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { Drawer } from '@arco-design/web-react';
 import { useDeviceState, useLeave, useScene } from '@/lib/useCommon';
 import { isMobile } from '@/utils/utils';
 import Menu from '../../Menu';
+import { RootState } from '@/store';
 
 import style from './index.module.less';
 import CameraOpenSVG from '@/assets/img/CameraOpen.svg';
@@ -17,11 +19,14 @@ import MicCloseSVG from '@/assets/img/MicClose.svg';
 import LeaveRoomSVG from '@/assets/img/LeaveRoom.svg';
 import ScreenOnSVG from '@/assets/img/ScreenOn.svg';
 import ScreenOffSVG from '@/assets/img/ScreenOff.svg';
+import { useCenterTip } from '@/pages/MainPage/MainArea/Room/useCenterTip';
 
 function ToolBar(props: React.HTMLAttributes<HTMLDivElement>) {
   const { className, ...rest } = props;
   const [open, setOpen] = useState(false);
   const { isVision, isScreenMode } = useScene();
+  const room = useSelector((state: RootState) => state.room);
+  const { isAITalking } = room;
   const leaveRoom = useLeave();
   const {
     isAudioPublished,
@@ -30,7 +35,21 @@ function ToolBar(props: React.HTMLAttributes<HTMLDivElement>) {
     switchMic,
     switchCamera,
     switchScreenCapture,
+    stop,
+    start,
   } = useDeviceState();
+  const { show, CenterTip } = useCenterTip(3000);
+
+  useEffect(() => {
+    stop();
+  }, []);
+
+  useEffect(() => {
+    if (!isAITalking && room.msgHistory.length === 1) {
+      show('您现在可以开始交谈了');
+      start();
+    }
+  }, [isAITalking]);
 
   return (
     <div className={`${className} ${style.btns} ${isMobile() ? style.column : ''}`} {...rest}>
@@ -77,6 +96,7 @@ function ToolBar(props: React.HTMLAttributes<HTMLDivElement>) {
           <Menu />
         </Drawer>
       ) : null}
+      {CenterTip}
     </div>
   );
 }

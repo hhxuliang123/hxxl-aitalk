@@ -9,14 +9,45 @@ const judgeMethodPath = (method) => {
     return (ctx, pathname) => ctx.method.toLowerCase() === method && ctx.url.startsWith(`/${pathname}`);
 }
 
-const readFiles = (dir, suffix) => {
-    const scenes = {};
-    fs.readdirSync(path.join(__dirname, dir)).map((p) => {
-        const data = JSON.parse(fs.readFileSync(path.join(__dirname, dir, p)));
-        scenes[p.replace(suffix, '')] = data;
-    });
-    return scenes;
-}
+const readFiles = (dir, suffix, varsList = null) => {
+  const scenes = {};
+  const baseDir = path.join(__dirname, dir);
+  const ext = suffix.toLowerCase();
+
+  fs.readdirSync(baseDir).forEach((p) => {
+    if (!p.toLowerCase().endsWith(ext)) return;
+
+    const filePath = path.join(baseDir, p);
+    const key = p.slice(0, -ext.length);
+
+    try {
+      if (ext === '.json') {
+        const content = fs.readFileSync(filePath, 'utf-8');
+        const parseJson = JSON.parse(content);
+        
+        if (parseJson?.VoiceChat?.Config?.LLMConfig?.SystemMessages && varsList) {
+            parseJson.VoiceChat.Config.LLMConfig.SystemMessages = 
+                parseJson.VoiceChat.Config.LLMConfig.SystemMessages.map((item) => {
+                    if (typeof item === 'string' && item.startsWith('${') && item.endsWith('}')) {
+                        return varsList[item.slice(2, -1)] ?? item;
+                    }
+                    return item;
+                });
+        }
+        scenes[key] = parseJson;
+      } else if (ext === '.md') {
+        scenes[key] = fs.readFileSync(filePath, 'utf-8');
+      }
+    } catch (e) {
+      console.log(
+        `\x1b[31m读取 ${ext} 文件 ${p} 失败: ${e.message}\x1b[0m`
+      );
+    }
+  });
+
+  return scenes;
+};
+
 
 const assert = (expression, msg) => {
     if (!!!expression || expression?.includes?.(' ')) {

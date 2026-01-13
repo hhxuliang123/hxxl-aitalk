@@ -33,7 +33,7 @@ function Menu() {
       {isJoined ? <Operation /> : ''}
       <div className={`${styles.box} ${styles.info}`}>
         <div className={styles.title}>{isJoined ? '其他信息' : '版本信息'}</div>
-        <div className={styles.desc}>Demo Version {packageJson.version}</div>
+        <div className={styles.desc}>Version {packageJson.version}</div>
         <div className={styles.desc}>SDK Version {VERTC.getSdkVersion()}</div>
         {isJoined ? (
           <div className={styles.desc}>

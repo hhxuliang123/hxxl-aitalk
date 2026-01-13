@@ -26,6 +26,10 @@ import {
   setDevicePermissions,
 } from '@/store/slices/device';
 import logger from '@/utils/logger';
+import AudioStreamSender from '@/lib/AudioStreamSender';
+import sendMsgHistory from '@/lib/HistoryMsgSender';
+
+let audioSender = <AudioStreamSender | null>null;
 
 export const ABORT_VISIBILITY_CHANGE = 'abortVisibilityChange';
 export interface FormProps {
@@ -81,6 +85,32 @@ export const useDeviceState = () => {
     }
     return mediaDevices;
   };
+  
+  const stop = async () => {
+    await RtcClient.unpublishStream(MediaType.AUDIO);
+    queryDevices(MediaType.AUDIO);
+    await RtcClient.stopAudioCapture();
+    dispatch(
+      updateLocalUser({
+        publishAudio: false,
+      })
+    );
+  };
+
+  const start = async () => {
+    if (isAudioPublished) {
+      return;
+    }
+    await RtcClient.publishStream(MediaType.AUDIO);
+    queryDevices(MediaType.AUDIO);
+    await RtcClient.startAudioCapture();
+    dispatch(
+      updateLocalUser({
+        publishAudio: true,
+      })
+    );
+  };
+
 
   const switchMic = async (controlPublish = true) => {
     if (controlPublish) {
@@ -142,6 +172,8 @@ export const useDeviceState = () => {
     switchMic,
     switchCamera,
     switchScreenCapture,
+    stop,
+    start,
   };
 };
 
@@ -245,6 +277,25 @@ export const useJoin = (): [
     }
 
     handleAIGCModeStart();
+    
+    // xl add
+    if (!audioSender) {
+      audioSender = new AudioStreamSender();
+    }
+
+    // 连接到后端
+    audioSender.connect().then(() => {
+      // 设置音频帧回调
+      RtcClient.engine.setAudioFrameCallback(0, undefined, (audioFrame) => {
+        audioSender?.handleAudioFrame(audioFrame, 'user');
+      });
+
+      RtcClient.engine.setAudioFrameCallback(0, "ChatBot01", (audioFrame) => {
+        audioSender?.handleAudioFrame(audioFrame, 'bot'); 
+      });
+    }).catch(error => {
+      logger.error('连接音频服务器失败:', error);
+    });
   }
 
   return [joining, disPatchJoin];
@@ -255,18 +306,48 @@ export const useLeave = () => {
   const { id } = useScene();
   const idRef = useRef(id);
   idRef.current = id;
+  const room = useSelector((state: RootState) => state.room);
+  const msgHistory = room.msgHistory;
 
   return async function () {
-    await Promise.all([
-      RtcClient.stopAudioCapture,
-      RtcClient.stopScreenCapture,
-      RtcClient.stopVideoCapture,
-    ]);
-    await RtcClient.stopAgent(idRef.current);
-    await RtcClient.leaveRoom();
-    dispatch(clearHistoryMsg());
-    dispatch(clearCurrentMsg());
-    dispatch(localLeaveRoom());
-    dispatch(updateAIGCState({ isAIGCEnable: false }));
+    // 显示等待弹框
+    const hideModal = Modal.info({
+      title: '正在结束通话',
+      content: '请稍候，正在关闭对话...',
+      okButtonProps: { style: { display: 'none' } },
+      closable: false,
+      maskClosable: false,
+      // 移动端适配：全屏遮罩、垂直居中、禁止滚动
+      style: { maxWidth: '90vw', top: '40%' },
+      wrapClassName: 'mobile-modal-mask',
+    });
+    try {
+      RtcClient.engine?.setAudioFrameCallback(0, undefined, undefined);
+      RtcClient.engine?.setAudioFrameCallback(0, "ChatBot01", undefined);
+      if (msgHistory.length > 0) {
+        await sendMsgHistory([...msgHistory, {
+          value: '==== user leave room ===',
+          time: new Date().toString(),
+          user: "user-end"
+        }]);
+      }
+      await audioSender?.stop();
+      audioSender = null;
+      
+      await Promise.all([
+        RtcClient.stopAudioCapture,
+        RtcClient.stopScreenCapture,
+        RtcClient.stopVideoCapture,
+      ]);
+      await RtcClient.stopAgent(idRef.current);
+      await RtcClient.leaveRoom();
+      dispatch(clearHistoryMsg());
+      dispatch(clearCurrentMsg());
+      dispatch(localLeaveRoom());
+      dispatch(updateAIGCState({ isAIGCEnable: false }));
+    } finally {
+      // 关闭等待弹框
+      hideModal.close();
+    }
   };
 };

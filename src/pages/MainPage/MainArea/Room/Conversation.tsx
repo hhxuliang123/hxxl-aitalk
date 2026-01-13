@@ -13,6 +13,7 @@ import { useScene } from '@/lib/useCommon';
 import USER_AVATAR from '@/assets/img/userAvatar.png';
 import styles from './index.module.less';
 import AIAvatarReadying from '@/components/AIAvatarLoading';
+import sendMsgHistory from '@/lib/HistoryMsgSender';
 
 const lines: (string | React.ReactNode)[] = [];
 
@@ -25,7 +26,7 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement> & { showSubtit
   const isAIReady = msgHistory.length > 0;
   const containerRef = useRef<HTMLDivElement>(null);
   const { botName, icon, isAvatarScene } = useScene();
-
+  
   const isUserTextLoading = (owner: string) => {
     return owner === userId && isUserTalking;
   };
@@ -35,6 +36,7 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement> & { showSubtit
   };
 
   useEffect(() => {
+    sendMsgHistory(msgHistory);
     const container = containerRef.current;
     if (container) {
       container.scrollTop = container.scrollHeight - container.clientHeight;

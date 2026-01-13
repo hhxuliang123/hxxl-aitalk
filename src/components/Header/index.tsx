@@ -10,9 +10,9 @@ import { useIsMobile } from '@/utils/utils';
 import Logo from '@/assets/img/Logo.svg';
 import styles from './index.module.less';
 
-const Disclaimer = 'https://www.volcengine.com/docs/6348/68916';
-const ReversoContext = 'https://www.volcengine.com/docs/6348/68918';
-const UserAgreement = 'https://www.volcengine.com/docs/6348/128955';
+const Disclaimer = 'https://ai.hubeixinli.com/';
+const ReversoContext = 'https://ai.hubeixinli.com/';
+const UserAgreement = 'https://ai.hubeixinli.com/';
 
 interface HeaderProps {
   children?: React.ReactNode;
@@ -68,7 +68,7 @@ function Header(props: HeaderProps) {
         )}
         <img src={Logo} alt="Logo" />
         <Divider type="vertical" />
-        <span className={styles['header-logo-text']}>实时对话式 AI 体验馆</span>
+        <span className={styles['header-logo-text']}>心理测评实时对话式 AI </span>
         <NetworkIndicator />
       </div>
       {children}
@@ -77,7 +77,7 @@ function Header(props: HeaderProps) {
           <div
             className={styles['header-right-text']}
             onClick={() =>
-              window.open('https://www.volcengine.com/product/veRTC/ConversationalAI', '_blank')
+              window.open('https://ai.hubeixinli.com/', '_blank')
             }
           >
             官网链接
@@ -86,7 +86,7 @@ function Header(props: HeaderProps) {
             className={styles['header-right-text']}
             onClick={() =>
               window.open(
-                'https://www.volcengine.com/contact/product?t=%E5%AF%B9%E8%AF%9D%E5%BC%8Fai&source=%E4%BA%A7%E5%93%81%E5%92%A8%E8%AF%A2',
+                'https://ai.hubeixinli.com/',
                 '_blank'
               )
             }

@@ -26,14 +26,18 @@ function AIChangeCard() {
         <img id="avatar-card" src={icon} alt="Avatar" />
       </div>
       <div className={style.title}>
-        <div>Hi，欢迎体验实时对话式 AI</div>
+        <div>Hi，欢迎实时对话测评</div>
         <div className={style.desc}>
           {isVision ? <>支持豆包 Vision 模型和 深度思考模型，</> : ''}
-          超多对话场景等你开启
+          更多对话测评场景，请联系管理员
         </div>
       </div>
       <div className={style.sceneContainer}>
-        {Scenes.map((key: SceneConfig) =>
+        {Scenes.length === 0 ? (
+          <div style={{ color: 'red', display: 'flex', alignItems: 'center', gap: 8 }}>
+            错误😵 ：无有效场景配置，请联系管理员！
+          </div>
+        ) : Scenes.map((key: SceneConfig) =>
           <CheckScene
             key={key.name}
             icon={key.icon}

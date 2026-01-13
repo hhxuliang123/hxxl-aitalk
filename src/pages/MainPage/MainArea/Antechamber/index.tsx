@@ -30,7 +30,7 @@ function Antechamber() {
       <AIChangeCard />
       <InvokeButton onClick={handleJoinRoom} loading={joining} className={style['invoke-btn']} />
       {isMobile() ? null : (
-        <div className={style.description}>Powered by 豆包大模型和火山引擎视频云 RTC</div>
+        <div className={style.description}>Powered by 武汉华夏心灵</div>
       )}
     </div>
   );

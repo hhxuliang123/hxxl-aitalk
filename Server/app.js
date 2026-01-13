@@ -13,7 +13,8 @@ const { wrapper, assert, readFiles } = require('./util');
 const TokenManager = require('./token');
 const Privileges = require('./token').privileges;
 
-const Scenes = readFiles('./scenes', '.json');
+const SceneVars = readFiles('./scenes', '.md');
+const Scenes = readFiles('./scenes', '.json', SceneVars);
 
 const app = new Koa();
 
@@ -92,11 +93,17 @@ app.use(async ctx => {
     }
   });
 
-  wrapper({
+  await wrapper({
     ctx,
     apiName: 'getScenes',
-    logic: () => {
-      const scenes = Object.keys(Scenes).map((scene) => {
+    logic: async () => {
+      let valid_senseid = '';
+      const params = ctx.request.body;
+      if (params.owner && params.talkId) {
+        const res = await fetch(`http://localhost:8080/senseid?owner=${params.owner}&talkId=${params.talkId}`);
+        valid_senseid = (await res.text()).trim();
+      }      
+      const scenes = Object.keys(Scenes).filter(scene => (scene === valid_senseid)).map((scene) => {
         const { SceneConfig, RTCConfig = {}, VoiceChat } = Scenes[scene];
         const { AppId, RoomId, UserId, AppKey, Token } = RTCConfig;
         assert(AppId, `${scene} 场景的 RTCConfig.AppId 不能为空`);
@@ -132,6 +139,6 @@ app.use(async ctx => {
 });
 
 app.listen(3001, () => {
-  console.log('AIGC Server is running at http://localhost:3001');
+  console.log('AIGC Server is running at http://0.0.0.0:3001');
 });
 

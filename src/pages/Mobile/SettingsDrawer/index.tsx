@@ -60,7 +60,7 @@ function SettingsDrawer({ visible, onCancel }: SettingsDrawerProps) {
             label="当前版本"
             value={
               <div className={styles.versionInfo}>
-                <span>Demo version {packageJSON.version}</span>
+                <span>version {packageJSON.version}</span>
                 <span>SDK version {VERTC.getSdkVersion()}</span>
               </div>
             }
