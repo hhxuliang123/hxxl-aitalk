@@ -1,0 +1,67 @@
+{
+  "SceneConfig": {
+    "icon": "https://ai.hubeixinli.com/app_files/img/hxxl_003.png",
+    "name": "时间放映室"
+  },
+  "AccountConfig": {
+    "accessKeyId": "AKLTZTEyODgwMWViYWYxNDU5Zjg3NGUyMTQxYmM3ZDdkYzQ",
+    "secretKey": "T0dZNVptRTFNalkwTWpka05ESmhaVGczWldWbE5qbG1PRFUzWVRsbFlqZw=="
+  },
+  "RTCConfig": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "AppKey": "b7a120b701124255b43470b009507790",
+    "RoomId": "",
+    "UserId": "",
+    "Token": ""
+  },
+  "VoiceChat": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "RoomId": "Room123",
+    "TaskId": "ChatTask01",
+    "AgentConfig": {
+      "TargetUserId": [
+        "User123"
+      ],
+      "WelcomeMessage": "你好。这里是时间放映室。我是放映员。在这里，你的生活会被转化为一段段电影片段。我的任务是提问并记录，而你的任务是观察并描述。我不会对你的故事指手画脚，我只是负责把这些珍贵的素材冲洗出来。现在，让我们调低外界的音量。如果把过去这段时间比作一部电影，你觉得它此刻正在播放的是序幕，还是已经到了冲突激烈的剧情高潮？",
+      "UserId": "ChatBot01",
+      "EnableConversationStateCallback": true
+    },
+    "Config": {
+      "ASRConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "Mode": "smallmodel",
+          "AppId": "7801321039",
+          "Cluster": "volcengine_streaming_common"
+        }
+      },
+      "TTSConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "app": {
+            "appid": "8961685107",
+            "cluster": "volcano_tts"
+          },
+          "audio": {
+            "voice_type": "zh_male_shenyeboke_moon_bigtts",
+            "speed_ratio": 1,
+            "pitch_ratio": 1,
+            "volume_ratio": 1
+          }
+        }
+      },
+      "LLMConfig": {
+        "Mode": "ArkV3",
+        "EndPointId": "ep-20240701110846-9ttnq",
+        "SystemMessages": [
+          "${时间放映室}"
+        ],
+        "VisionConfig": {
+          "Enable": false
+        },
+        "ThinkingType": "disabled"
+      },
+      "InterruptMode": 0
+    }
+  }
+}

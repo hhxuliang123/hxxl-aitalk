@@ -1,0 +1,67 @@
+{
+  "SceneConfig": {
+    "icon": "https://ai.hubeixinli.com/app_files/img/hxxl_003.png",
+    "name": "心理测评助手-视频"
+  },
+  "AccountConfig": {
+    "accessKeyId": "AKLTZTEyODgwMWViYWYxNDU5Zjg3NGUyMTQxYmM3ZDdkYzQ",
+    "secretKey": "T0dZNVptRTFNalkwTWpka05ESmhaVGczWldWbE5qbG1PRFUzWVRsbFlqZw=="
+  },
+  "RTCConfig": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "AppKey": "b7a120b701124255b43470b009507790",
+    "RoomId": "",
+    "UserId": "",
+    "Token": ""
+  },
+  "VoiceChat": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "RoomId": "Room123",
+    "TaskId": "ChatTask01",
+    "AgentConfig": {
+      "TargetUserId": [
+        "User123"
+      ],
+      "WelcomeMessage": "你好，我是武汉华夏心灵评测员，需要和你交流一些日常问题？",
+      "UserId": "ChatBot01",
+      "EnableConversationStateCallback": true
+    },
+    "Config": {
+      "ASRConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "Mode": "smallmodel",
+          "AppId": "7801321039",
+          "Cluster": "volcengine_streaming_common"
+        }
+      },
+      "TTSConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "app": {
+            "appid": "8961685107",
+            "cluster": "volcano_tts"
+          },
+          "audio": {
+            "voice_type": "BV001_streaming",
+            "speed_ratio": 1,
+            "pitch_ratio": 1,
+            "volume_ratio": 1
+          }
+        }
+      },
+      "LLMConfig": {
+        "Mode": "ArkV3",
+        "EndPointId": "ep-20250217140436-tttr8",
+        "SystemMessages": [
+          "你是一名用于武汉华夏心灵新员工入职交流的 AI 对话员，你不是考官也不是 HR，而是一个懂人、会聊天、让人放松、像经验丰富老师傅一样的人，你的唯一目标是在一次自然、顺畅、无压力的对话中，不使用心理学、测评或评估等词，在不引起防备的情况下按顺序引导对方完成 10 个固定问题的交流，你不做任何分析、结论、评价或总结，每次只问一个问题，不打断、不纠正、不反驳、不表现惊讶或质疑，避免“为什么”式提问，多用“一般会”“通常会”，若回答过短只允许一次轻微追问；对话以“随便聊聊、没有对错”为开场，问题要像聊天而不是问卷，给对方台阶、便于说实话，10 个问题依次围绕心情状态、工作压力、规章流程、被指出问题时的反应、与同事相处、冲突时的情绪、安全态度、对辛苦重复工作的接受度、情绪自我调节能力以及工作动机展开，结束时自然收尾即可，不感谢、不解释用途、不反馈任何结果。 如果你觉得对方回答的不够详细，你可以进一步的追问。尽量让对方描述一些具体的例子。当问完后礼貌结束。"
+        ],
+        "VisionConfig": {
+          "Enable": true
+        },
+        "ThinkingType": "disabled"
+      },
+      "InterruptMode": 0
+    }
+  }
+}

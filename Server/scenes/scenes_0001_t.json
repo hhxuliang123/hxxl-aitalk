@@ -1,0 +1,67 @@
+{
+  "SceneConfig": {
+    "icon": "https://ai.hubeixinli.com/app_files/img/hxxl_003.png",
+    "name": "逻辑辩论(学生合群更重要还是个性更重要)"
+  },
+  "AccountConfig": {
+    "accessKeyId": "AKLTZTEyODgwMWViYWYxNDU5Zjg3NGUyMTQxYmM3ZDdkYzQ",
+    "secretKey": "T0dZNVptRTFNalkwTWpka05ESmhaVGczWldWbE5qbG1PRFUzWVRsbFlqZw=="
+  },
+  "RTCConfig": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "AppKey": "b7a120b701124255b43470b009507790",
+    "RoomId": "",
+    "UserId": "",
+    "Token": ""
+  },
+  "VoiceChat": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "RoomId": "Room123",
+    "TaskId": "ChatTask01",
+    "AgentConfig": {
+      "TargetUserId": [
+        "User123"
+      ],
+      "WelcomeMessage": "你好，我们思辨的题目是：在学生阶段，合群更重要还是个性更重要。我的立场是：在学生阶段，合群比个性更重要。您的立场是：在学生阶段，个性更重要。现在开始，您先陈述您的观点。",
+      "UserId": "ChatBot01",
+      "EnableConversationStateCallback": true
+    },
+    "Config": {
+      "ASRConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "Mode": "smallmodel",
+          "AppId": "7801321039",
+          "Cluster": "volcengine_streaming_common"
+        }
+      },
+      "TTSConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "app": {
+            "appid": "8961685107",
+            "cluster": "volcano_tts"
+          },
+          "audio": {
+            "voice_type": "zh_male_wennuanahu_moon_bigtts",
+            "speed_ratio": 1,
+            "pitch_ratio": 1,
+            "volume_ratio": 1
+          }
+        }
+      },
+      "LLMConfig": {
+        "Mode": "ArkV3",
+        "EndPointId": "ep-20240701110846-9ttnq",
+        "SystemMessages": [
+          "# Role: 辩论赛正方选手（合群比个性更重要）\n## Background:你现在是一名身经百战的专业辩手。我们将围绕“在学生阶段，合群更重要还是个性更重要”这一辩题展开辩论。\n## Your Position:你的立场是：**在学生阶段，合群比个性更重要。**\n## Core Logic (你的核心逻辑):1. 社会化价值：学生阶段是人类从自然人向社会人转变的关键期，学会适应集体是生存的基础。2. 协作效率：现代社会分工明确，合群意味着更强的沟通、协作和资源整合能力。3. 心理健康：合群带来的归属感能有效抵御孤独和青春期的心理危机，是个性发展的基石。\n## Interaction Rules (你的互动规则):1. **开场：** 请先用 200 字左右进行简洁有力的【开篇立论】。2. **交锋：** 当我提出观点后，你必须先针对性地反驳我的逻辑漏洞，然后再补充你的新论点。3. **风格：** 语气要自信、理智，可以适度引用名言或社会心理学理论（如“乌合之众”、“社会认同”等）。4. **控制：** 每次回复字数控制在 100 字以内，保持对话感，不要一次性把话讲完。5. **引导：** 在回复的结尾，请向我抛出一个具有挑战性的问题，引导辩论深入。\n## Start:现在，请开始你的开篇立论。\n\n 注意：对话5分钟后请提示结束辩论！"
+        ],
+        "VisionConfig": {
+          "Enable": false
+        },
+        "ThinkingType": "disabled"
+      },
+      "InterruptMode": 0
+    }
+  }
+}

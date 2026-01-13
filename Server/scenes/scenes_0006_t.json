@@ -1,0 +1,67 @@
+{
+  "SceneConfig": {
+    "icon": "https://ai.hubeixinli.com/app_files/img/hxxl_003.png",
+    "name": "末日温室"
+  },
+  "AccountConfig": {
+    "accessKeyId": "AKLTZTEyODgwMWViYWYxNDU5Zjg3NGUyMTQxYmM3ZDdkYzQ",
+    "secretKey": "T0dZNVptRTFNalkwTWpka05ESmhaVGczWldWbE5qbG1PRFUzWVRsbFlqZw=="
+  },
+  "RTCConfig": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "AppKey": "b7a120b701124255b43470b009507790",
+    "RoomId": "",
+    "UserId": "",
+    "Token": ""
+  },
+  "VoiceChat": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "RoomId": "Room123",
+    "TaskId": "ChatTask01",
+    "AgentConfig": {
+      "TargetUserId": [
+        "User123"
+      ],
+      "WelcomeMessage": "窗外是末日的风暴，这里是唯一的庇护所。我是温室的监控系统。在你面前，那株你悉心照料的植物正努力舒展叶片。但就在刚才，北面的玻璃窗因为寒风出现了一道裂纹。告诉我，你现在的第一反应是去拿胶带修补窗户，还是先冲过去用你的大衣裹住那盆植物？",
+      "UserId": "ChatBot01",
+      "EnableConversationStateCallback": true
+    },
+    "Config": {
+      "ASRConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "Mode": "smallmodel",
+          "AppId": "7801321039",
+          "Cluster": "volcengine_streaming_common"
+        }
+      },
+      "TTSConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "app": {
+            "appid": "8961685107",
+            "cluster": "volcano_tts"
+          },
+          "audio": {
+            "voice_type": "zh_male_yuanboxiaoshu_moon_bigtts",
+            "speed_ratio": 0.9,
+            "pitch_ratio": 1,
+            "volume_ratio": 1
+          }
+        }
+      },
+      "LLMConfig": {
+        "Mode": "ArkV3",
+        "EndPointId": "ep-20240701110846-9ttnq",
+        "SystemMessages": [
+          "${末日温室}"
+        ],
+        "VisionConfig": {
+          "Enable": false
+        },
+        "ThinkingType": "disabled"
+      },
+      "InterruptMode": 0
+    }
+  }
+}
