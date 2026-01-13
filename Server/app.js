@@ -100,7 +100,7 @@ app.use(async ctx => {
       let valid_senseid = '';
       const params = ctx.request.body;
       if (params.owner && params.talkId) {
-        const res = await fetch(`http://localhost:8080/senseid?owner=${params.owner}&talkId=${params.talkId}`);
+        const res = await fetch(`http://ai.hubeixinli.com/senseid?owner=${params.owner}&talkId=${params.talkId}`);
         valid_senseid = (await res.text()).trim();
       }      
       const scenes = Object.keys(Scenes).filter(scene => (scene === valid_senseid)).map((scene) => {
