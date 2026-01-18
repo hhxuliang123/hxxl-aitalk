@@ -104,19 +104,20 @@ app.use(async ctx => {
         valid_senseid = (await res.text()).trim();
       }      
       const scenes = Object.keys(Scenes).filter(scene => (scene === valid_senseid)).map((scene) => {
-        const { SceneConfig, RTCConfig = {}, VoiceChat } = Scenes[scene];
-        const { AppId, RoomId, UserId, AppKey, Token } = RTCConfig;
+        const rtc = { ...Scenes[scene].RTCConfig };
+        const { SceneConfig, VoiceChat } = Scenes[scene];
+        const { AppId, RoomId, UserId, AppKey, Token } = rtc;
         assert(AppId, `${scene} 场景的 RTCConfig.AppId 不能为空`);
         if (AppId && (!Token || !UserId || !RoomId)) {
-          RTCConfig.RoomId = VoiceChat.RoomId = RoomId || uuid.v4();
-          RTCConfig.UserId = VoiceChat.AgentConfig.TargetUserId[0] = UserId || uuid.v4();
+          rtc.RoomId = VoiceChat.RoomId = RoomId || uuid.v4();
+          rtc.UserId = VoiceChat.AgentConfig.TargetUserId[0] = UserId || uuid.v4();
 
           assert(AppKey, `自动生成 Token 时, ${scene} 场景的 AppKey 不可为空`);
-          const key = new TokenManager.AccessToken(AppId, AppKey, RTCConfig.RoomId, RTCConfig.UserId);
+          const key = new TokenManager.AccessToken(AppId, AppKey, rtc.RoomId, rtc.UserId);
           key.addPrivilege(Privileges.PrivSubscribeStream, 0);
           key.addPrivilege(Privileges.PrivPublishStream, 0);
-          key.expireTime(Math.floor(new Date() / 1000) + (24 * 3600));
-          RTCConfig.Token = key.serialize();
+          key.expireTime(Math.floor(new Date() / 1000) + (1 * 3600));
+          rtc.Token = key.serialize();
         }
         SceneConfig.id = scene;
         SceneConfig.botName = VoiceChat?.AgentConfig?.UserId;
@@ -125,10 +126,10 @@ app.use(async ctx => {
         SceneConfig.isScreenMode = VoiceChat?.Config?.LLMConfig?.VisionConfig?.SnapshotConfig?.StreamType === 1;
         SceneConfig.isAvatarScene = VoiceChat?.Config?.AvatarConfig?.Enabled;
         SceneConfig.avatarBgUrl = VoiceChat?.Config?.AvatarConfig?.BackgroundUrl;
-        delete RTCConfig.AppKey;
+        delete rtc.AppKey;
         return {
           scene: SceneConfig || {},
-          rtc: RTCConfig,
+          rtc: rtc,
         };
       });
       return {
