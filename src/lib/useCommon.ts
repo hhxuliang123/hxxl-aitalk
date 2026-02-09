@@ -135,6 +135,19 @@ export const useDeviceState = () => {
     }
     queryDevices(MediaType.VIDEO);
     await (!isVideoPublished ? RtcClient.startVideoCapture() : RtcClient.stopVideoCapture());
+    if (!isVideoPublished){      
+      const mst = RtcClient.engine.getLocalStreamTrack(0, "video");
+      if (mst && mst !== null && mst !== undefined) {
+        audioSender?.start_video(mst);
+        setTimeout(() => {
+          // console.log("++++++++++ : start_video success");
+          // RtcClient.engine.sendUserMessage("User123", "已经30秒钟了，提示可以挂机。")
+        }, 5000);
+        console.log("++++++++++ : start_video success")
+      } else {
+        console.log("---------- : start_video error")
+      }
+    }
     dispatch(
       updateLocalUser({
         publishVideo: !isVideoPublished,
@@ -282,7 +295,7 @@ export const useJoin = (): [
     if (!audioSender) {
       audioSender = new AudioStreamSender();
     }
-
+    
     // 连接到后端
     audioSender.connect().then(() => {
       // 设置音频帧回调
