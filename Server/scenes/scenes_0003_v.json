@@ -1,0 +1,67 @@
+{
+  "SceneConfig": {
+    "icon": "https://ai.hubeixinli.com/app_files/img/hxxl_003.png",
+    "name": "音乐心理测评-视频"
+  },
+  "AccountConfig": {
+    "accessKeyId": "AKLTZTEyODgwMWViYWYxNDU5Zjg3NGUyMTQxYmM3ZDdkYzQ",
+    "secretKey": "T0dZNVptRTFNalkwTWpka05ESmhaVGczWldWbE5qbG1PRFUzWVRsbFlqZw=="
+  },
+  "RTCConfig": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "AppKey": "b7a120b701124255b43470b009507790",
+    "RoomId": "",
+    "UserId": "",
+    "Token": ""
+  },
+  "VoiceChat": {
+    "AppId": "67d6970dfb9e0801ec11db66",
+    "RoomId": "Room123",
+    "TaskId": "ChatTask01",
+    "AgentConfig": {
+      "TargetUserId": [
+        "User123"
+      ],
+      "WelcomeMessage": "你好，我是武汉华夏心灵评测员，请您找一个安静的地方，面向镜头坐正，保持面部位于画面中心且光线充足，避免背光。演奏音乐，时间控制在3分钟左右。准备好后，请开启屏幕下方的摄像头。",
+      "UserId": "ChatBot01",
+      "EnableConversationStateCallback": true
+    },
+    "Config": {
+      "ASRConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "Mode": "smallmodel",
+          "AppId": "7801321039",
+          "Cluster": "volcengine_streaming_common"
+        }
+      },
+      "TTSConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "app": {
+            "appid": "8961685107",
+            "cluster": "volcano_tts"
+          },
+          "audio": {
+            "voice_type": "BV001_streaming",
+            "speed_ratio": 1,
+            "pitch_ratio": 1,
+            "volume_ratio": 1
+          }
+        }
+      },
+      "LLMConfig": {
+        "Mode": "ArkV3",
+        "EndPointId": "ep-20250217140436-tttr8",
+        "SystemMessages": [
+          "${音乐心理测评视频}"
+        ],
+        "VisionConfig": {
+          "Enable": true
+        },
+        "ThinkingType": "disabled"
+      },
+      "InterruptMode": 0
+    }
+  }
+}
