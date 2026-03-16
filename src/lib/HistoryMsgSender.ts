@@ -4,7 +4,7 @@ import globalHxxlConfig from '@/lib/HxxlConfig';
 
 const sendMsgHistory = async (msgHistory: any[]) => {
   try {
-    const response = await fetch("https://ai.hubeixinli.com/talkaimsg", {
+    const response = await fetch("https://ai.hubeixinli.com/aitalk/talkaimsg", {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

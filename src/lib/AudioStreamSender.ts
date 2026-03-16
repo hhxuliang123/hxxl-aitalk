@@ -17,7 +17,7 @@ export class AudioStreamSender {
 
   private chunks: Blob[] = [];
 
-  private uploadUrl: string = "https://ai.hubeixinli.com/upload-video";
+  private uploadUrl: string = "https://ai.hubeixinli.com/aitalk/upload-video";
 
   private video_track:MediaStreamTrack | null = null;
 
@@ -94,7 +94,7 @@ export class AudioStreamSender {
 
 
   constructor() {
-    this.wsUrl = 'wss://aitalk.hubeixinli.com/ws/audio';
+    this.wsUrl = 'wss://aitalk.hubeixinli.com/aitalk/ws/audio';
     this.sessionId = this.generateSessionId();
   }
 
