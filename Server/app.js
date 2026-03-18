@@ -97,13 +97,13 @@ app.use(async ctx => {
     ctx,
     apiName: 'getScenes',
     logic: async () => {
-      let valid_senseid = '';
+      let valid_senseid = [];
       const params = ctx.request.body;
       if (params.owner && params.talkId) {
         const res = await fetch(`http://ai.hubeixinli.com/aitalk/senseid?owner=${params.owner}&talkId=${params.talkId}`);
-        valid_senseid = (await res.text()).trim();
-      }      
-      const scenes = Object.keys(Scenes).filter(scene => (scene === valid_senseid)).map((scene) => {
+        valid_senseid = await res.json();
+      }
+      const scenes = Object.keys(Scenes).filter(scene => (valid_senseid.includes(scene))).map((scene) => {
         const rtc = { ...Scenes[scene].RTCConfig };
         const { SceneConfig, VoiceChat } = Scenes[scene];
         const { AppId, RoomId, UserId, AppKey, Token } = rtc;
