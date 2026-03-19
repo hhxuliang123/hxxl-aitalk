@@ -361,6 +361,33 @@ export const useLeave = () => {
     } finally {
       // 关闭等待弹框
       hideModal.close();
+
+      Modal.confirm({
+        title: '🎉完成对话👏',
+        content: '你的对话已经完成，点击确认按钮可以查看对话信息，并查看报告。或者在历史记录中查看！',        
+        okText: '查看报告',
+        cancelText: '取消',
+        onOk() {
+          // 👉 点击“查看报告”的逻辑
+          const urlParams = new URLSearchParams(window.location.search);
+          console.log(window.location.search)
+          console.log(urlParams)
+          const o = urlParams.get('owner') 
+          const f = urlParams.get('talkId') 
+          window.location.href = `https://ai.hubeixinli.com/app_files/aitalkhxxl.html?owner=${o}&filename=${f}`;
+        },
+
+        onCancel() {
+          // 👉 点击“取消”的逻辑
+          console.log('取消');
+        },
+
+        closable: true,
+        maskClosable: false,
+
+        style: { maxWidth: '90vw', top: '40%' },
+        wrapClassName: 'mobile-modal-mask',
+      });
     }
   };
 };
