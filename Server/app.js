@@ -103,7 +103,7 @@ app.use(async ctx => {
         const res = await fetch(`http://ai.hubeixinli.com/aitalk/senseid?owner=${params.owner}&talkId=${params.talkId}`);
         resjson = await res.json();
         if (resjson.aitimes > 3) {
-          alert("❌错误：本对话测试已经完成3次，请申请使用新的链接！")
+          // alert("❌错误：本对话测试已经完成3次，请申请使用新的链接！")
         } else {
           valid_senseid = resjson.sense
         }
