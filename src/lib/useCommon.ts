@@ -376,16 +376,18 @@ export const useLeave = () => {
           const f = urlParams.get('talkId') 
           window.location.href = `https://ai.hubeixinli.com/app_files/aitalkhxxl.html?owner=${o}&filename=${f}`;
         },
-
         onCancel() {
           // 👉 点击“取消”的逻辑
           console.log('取消');
         },
-
         closable: true,
         maskClosable: false,
-
-        style: { maxWidth: '90vw', top: '40%' },
+        style: { maxWidth: '90vw' },
+        wrapStyle: {                   // ✅ 用 flex 真正垂直居中
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
         wrapClassName: 'mobile-modal-mask',
       });
     }
