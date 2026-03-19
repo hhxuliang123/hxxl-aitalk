@@ -206,6 +206,14 @@ export const roomSlice = createSlice({
 
     updateScene: (state, { payload }) => {
       state.scene = payload;
+      if (state.rtcConfigMap[payload]) {
+        RtcClient.basicInfo = {
+          app_id: state.rtcConfigMap[payload].AppId,
+          room_id: state.rtcConfigMap[payload].RoomId,
+          user_id: state.rtcConfigMap[payload].UserId,
+          token: state.rtcConfigMap[payload].Token,
+        };
+      }
     },
 
     updateSceneConfig: (state, { payload }) => {

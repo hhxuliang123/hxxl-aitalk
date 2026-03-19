@@ -101,7 +101,12 @@ app.use(async ctx => {
       const params = ctx.request.body;
       if (params.owner && params.talkId) {
         const res = await fetch(`http://ai.hubeixinli.com/aitalk/senseid?owner=${params.owner}&talkId=${params.talkId}`);
-        valid_senseid = await res.json();
+        resjson = await res.json();
+        if (resjson.aitimes > 3) {
+          alert("❌错误：本对话测试已经完成3次，请申请使用新的链接！")
+        } else {
+          valid_senseid = resjson.sense
+        }
       }
       const scenes = Object.keys(Scenes).filter(scene => (valid_senseid.includes(scene))).map((scene) => {
         const rtc = { ...Scenes[scene].RTCConfig };

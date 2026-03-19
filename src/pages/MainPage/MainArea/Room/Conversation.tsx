@@ -22,7 +22,7 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement> & { showSubtit
   const room = useSelector((state: RootState) => state.room);
   const { msgHistory, isFullScreen } = room;
   const { userId } = useSelector((state: RootState) => state.room.localUser);
-  const { isAITalking, isUserTalking, scene } = useSelector((state: RootState) => state.room);
+  const { isAITalking, isUserTalking, scene, sceneConfigMap } = useSelector((state: RootState) => state.room);
   const isAIReady = msgHistory.length > 0;
   const containerRef = useRef<HTMLDivElement>(null);
   const { botName, icon, isAvatarScene } = useScene();
@@ -36,7 +36,13 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement> & { showSubtit
   };
 
   useEffect(() => {
-    sendMsgHistory(msgHistory);
+    const sceneName = sceneConfigMap[scene]?.name
+    sendMsgHistory([{
+        value: `${scene}__|__${sceneName}`,
+        time: new Date().toString(),
+        user: "scene"
+      }, ...msgHistory]
+    );
     const container = containerRef.current;
     if (container) {
       container.scrollTop = container.scrollHeight - container.clientHeight;
