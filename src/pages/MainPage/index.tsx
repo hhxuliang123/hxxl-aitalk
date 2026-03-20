@@ -23,16 +23,17 @@ export default function () {
   const dispatch = useDispatch();
 
   const getScenes = async () => {
-    const { scenes }: {
+    const { scenes, errInfo }: {
       scenes: {
         rtc: RTCConfig;
         scene: SceneConfig;
       }[];
+      errInfo: string;
     } = await Apis.Basic.getScenes(globalHxxlConfig);
     if (!scenes || scenes.length === 0) {
       Modal.error({
         title: '错误',
-        content: '无法获取有效场景配置，请联系管理员！',
+        content: `无法获取有效场景配置，请联系管理员！${errInfo}`,
         closable: true,
         maskClosable: false,
         // 移动端适配：全屏遮罩、垂直居中、禁止滚动
