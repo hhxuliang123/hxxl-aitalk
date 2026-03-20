@@ -59,6 +59,8 @@
     flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
-    width: max-content;
+    width: 100%;        /* 把 max-content 改成 100% */
+    max-width: 100%;    /* 防止溢出 */
+    box-sizing: border-box;
   }
 }
