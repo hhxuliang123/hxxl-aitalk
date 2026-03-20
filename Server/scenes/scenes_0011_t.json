@@ -22,7 +22,7 @@
       "TargetUserId": [
         "User123"
       ],
-      "WelcomeMessage": "欢迎和华夏心灵咨询师对话。有什么我能够帮助你的吗？",
+      "WelcomeMessage": "你好，我是你的华夏心理支持伙伴，今天你的世界里发生了什么，或者此刻哪个念头让你觉得最沉重？",
       "UserId": "ChatBot01",
       "EnableConversationStateCallback": true
     },
