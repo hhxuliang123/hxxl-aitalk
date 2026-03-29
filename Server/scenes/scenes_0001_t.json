@@ -30,9 +30,10 @@
       "ASRConfig": {
         "Provider": "volcano",
         "ProviderParams": {
-          "Mode": "smallmodel",
-          "AppId": "7801321039",
-          "Cluster": "volcengine_streaming_common"
+          "Mode": "bigmodel",
+          "AppId": "5432106141",
+          "AccessToken": "oCAGuo7gYrz68oCJVky6qjaif2cpAgZZ",
+          "ApiResourceId": "volc.bigasr.sauc.duration"
         }
       },
       "TTSConfig": {
