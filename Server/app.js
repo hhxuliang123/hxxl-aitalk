@@ -99,6 +99,7 @@ app.use(async ctx => {
     logic: async () => {
       let valid_senseid = [];
       let errInfo = '';
+      let duration = 5;
       const params = ctx.request.body;
       if (params.owner && params.talkId) {
         const res = await fetch(`http://ai.hubeixinli.com/aitalk/senseid?owner=${params.owner}&talkId=${params.talkId}`);
@@ -108,6 +109,7 @@ app.use(async ctx => {
         } else {
           valid_senseid = resjson.sense
         }
+        duration = resjson.duration ?? 5
       }
       const scenes = Object.keys(Scenes).filter(scene => (valid_senseid.includes(scene))).map((scene) => {
         const rtc = { ...Scenes[scene].RTCConfig };
@@ -126,6 +128,7 @@ app.use(async ctx => {
           rtc.Token = key.serialize();
         }
         SceneConfig.id = scene;
+        SceneConfig.duration = duration;
         SceneConfig.botName = VoiceChat?.AgentConfig?.UserId;
         SceneConfig.isInterruptMode = VoiceChat?.Config?.InterruptMode === 0;
         SceneConfig.isVision = VoiceChat?.Config?.LLMConfig?.VisionConfig?.Enable;

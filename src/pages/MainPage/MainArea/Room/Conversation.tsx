@@ -14,6 +14,7 @@ import USER_AVATAR from '@/assets/img/userAvatar.png';
 import styles from './index.module.less';
 import AIAvatarReadying from '@/components/AIAvatarLoading';
 import sendMsgHistory from '@/lib/HistoryMsgSender';
+import { sendCtrlMsgToAI } from '@/lib/useCommand';
 
 const lines: (string | React.ReactNode)[] = [];
 
@@ -26,6 +27,7 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement> & { showSubtit
   const isAIReady = msgHistory.length > 0;
   const containerRef = useRef<HTMLDivElement>(null);
   const { botName, icon, isAvatarScene } = useScene();
+  const ctrlSentRef = useRef(0);
   
   const isUserTextLoading = (owner: string) => {
     return owner === userId && isUserTalking;
@@ -46,6 +48,17 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement> & { showSubtit
     const container = containerRef.current;
     if (container) {
       container.scrollTop = container.scrollHeight - container.clientHeight;
+    }
+    if (msgHistory.length >= 2) {
+      const firstTime = new Date(msgHistory[0].time).getTime();
+      const lastTime = new Date(msgHistory[msgHistory.length - 1].time).getTime();
+      const duration = sceneConfigMap[scene]?.duration || 5;
+      
+      if (ctrlSentRef.current === 0  && duration !== 0 && (lastTime - firstTime) > duration * 60 * 1000) {
+        console.warn("sendCtrlMsgToAI stop talk!")
+        sendCtrlMsgToAI("重要注意：请礼貌的提示对方，我们的交流已经完成，请他点击下方的挂机按钮。并联系咨询师获取结果报告。");
+        ctrlSentRef.current += 10;
+      }
     }
   }, [msgHistory.length]);
 

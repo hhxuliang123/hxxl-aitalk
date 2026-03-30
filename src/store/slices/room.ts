@@ -38,6 +38,7 @@ export interface Msg {
 
 export interface SceneConfig {
   id: string;
+  duration?: number;
   icon?: string;
   name?: string;
   questions?: string[];
