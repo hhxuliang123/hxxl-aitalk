@@ -1,4 +1,3 @@
-import { IRTCEngine } from '@volcengine/rtc';
 import RtcClient from '@/lib/RtcClient';
 
 const BotName = 'ChatBot01';  // 房间内 AI 的 ID（对应 StartVoiceChat 中的 AgentConfig.UserId）
