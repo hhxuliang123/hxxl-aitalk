@@ -1,7 +1,7 @@
 {
   "SceneConfig": {
     "icon": "https://ai.hubeixinli.com/app_files/img/hxxl_003.png",
-    "name": "华夏心灵咨询师"
+    "name": "海豚健康咨询师"
   },
   "AccountConfig": {
     "accessKeyId": "AKLTZTEyODgwMWViYWYxNDU5Zjg3NGUyMTQxYmM3ZDdkYzQ",
@@ -22,7 +22,7 @@
       "TargetUserId": [
         "User123"
       ],
-      "WelcomeMessage": "你好，我是你的华夏心理支持伙伴，今天你的世界里发生了什么，或者此刻哪个念头让你觉得最沉重？",
+      "WelcomeMessage": "你好，我是你的海豚健康心理支持助手，由专业心理咨询机构开发。你的职责是提供心理支持，今天你的世界里发生了什么，或者此刻哪个念头让你觉得最沉重？",
       "UserId": "ChatBot01",
       "EnableConversationStateCallback": true
     },
