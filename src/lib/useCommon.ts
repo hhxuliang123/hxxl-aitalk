@@ -374,7 +374,7 @@ export const useLeave = () => {
           console.log(urlParams)
           const o = urlParams.get('owner') 
           const f = urlParams.get('talkId') 
-          window.location.href = `https://ai.hubeixinli.com/app_files/aitalkhxxl.html?owner=${o}&filename=${f}`;
+          window.location.href = `https://ai.hubeixinli.com/app_files/aitalkhxxl.html?auto=1&owner=${o}&filename=${f}`;
         },
         onCancel() {
           // 👉 点击“取消”的逻辑
